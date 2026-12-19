@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Тренажёр французского A0–A1</title>
+<meta name="claude:search" content="Тренажёр французского языка для начинающих A0–A1: семья, любимое и нелюбимое, притяжательные прилагательные, где находятся вещи, комната и дом, жильё и действия. Уроки с сердечками, очками опыта и серией дней.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<style>
+:root{--bg:#fff;--fg:#3c3c3c;--mut:#777;--line:#e5e5e5;--g:#58cc02;--gd:#58a700;--r:#ff4b4b;--rl:#ffdfe0;--gl:#d7ffb8;--b:#1cb0f6;--card:#f7f7f7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131f24;--fg:#f1f7fb;--mut:#9aa9b2;--line:#37464f;--rl:#3a2024;--gl:#1d3a14;--card:#1f2c33}}
+:root[data-theme="dark"]{--bg:#131f24;--fg:#f1f7fb;--mut:#9aa9b2;--line:#37464f;--rl:#3a2024;--gl:#1d3a14;--card:#1f2c33}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{display:flex;justify-content:space-between;padding:12px 16px;font-weight:700;border-bottom:2px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.unit{margin:16px;padding:14px 16px;border-radius:16px;color:#fff;font-weight:700}
+.unit small{display:block;font-weight:400;opacity:.9}
+.path{display:flex;flex-direction:column;align-items:center;gap:14px;padding:6px 0 10px}
+.node{width:70px;height:64px;border-radius:50%;border:0;font-size:26px;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.node:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.node.lock{background:#afafaf!important;box-shadow:0 6px 0 #8d8d8d;cursor:default}
+.prac{margin:8px 16px 28px;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:700;width:calc(100% - 32px)}
+.lh{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.bar{flex:1;height:16px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g);width:0;transition:width .3s;border-radius:9px}
+.x{background:none;border:0;font-size:24px;color:var(--mut)}
+.q{flex:1;padding:8px 20px;display:flex;flex-direction:column;gap:14px}
+.q h2{margin:0;font-size:22px}
+.say{font-size:20px;font-weight:600;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card)}
+.opt{display:block;width:100%;text-align:left;padding:14px;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;background:var(--bg);font-size:18px;margin-bottom:10px}
+.opt.sel{border-color:var(--b);background:#ddf4ff;color:#1453a0}
+.area{min-height:64px;border-top:2px solid var(--line);border-bottom:2px solid var(--line);padding:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tok{padding:10px 14px;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:var(--bg);font-size:18px}
+.tok.used{visibility:hidden}
+input.t{width:100%;padding:14px;font-size:20px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg)}
+.foot{padding:14px 20px calc(18px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--line)}
+.foot.ok{background:var(--gl)}.foot.no{background:var(--rl)}
+.foot b{display:block;font-size:19px;margin-bottom:8px}
+.foot.ok b{color:var(--gd)}.foot.no b{color:var(--r)}
+.go{width:100%;padding:14px;border:0;border-bottom:4px solid var(--gd);border-radius:14px;background:var(--g);color:#fff;font-weight:800;font-size:17px;text-transform:uppercase;letter-spacing:.5px}
+.go:disabled{background:var(--line);border-color:#bbb;color:var(--mut);cursor:default}
+.foot.no .go{background:var(--r);border-color:#d33}
+.fin{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px}
+.fin .big{font-size:64px}
+.stat{display:flex;gap:12px}.stat div{padding:12px 18px;border:2px solid var(--line);border-radius:14px;font-weight:700}
+.wd{border-bottom:2px dotted var(--mut);cursor:pointer}
+.tip{min-height:44px;padding:10px 14px;border-radius:12px;background:var(--card);border:2px solid var(--line);color:var(--mut)}
+.unit{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tb{border:2px solid rgba(255,255,255,.8);background:transparent;color:#fff;border-radius:12px;padding:8px 10px;font-weight:700;white-space:nowrap}
+.th{padding:0 18px 24px;flex:1}.th h3{margin:20px 0 6px;font-size:19px}.th p{margin:6px 0}
+.ex{padding:12px 14px;border-radius:14px;background:var(--card);border:2px solid var(--line);margin:8px 0;line-height:1.7}
+.audio{border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:6px 10px;font-weight:600;white-space:nowrap;font-size:15px}.audio-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.why{font-size:15px;line-height:1.45;margin:8px 0 12px}.foot{position:relative}.correct-fr{font-weight:600;overflow-wrap:anywhere}.audio-status{font-size:13px;color:var(--mut);margin:0 16px 8px;min-height:1em}.th table{border-collapse:collapse;width:100%;margin:8px 0}.th td,.th th{border:2px solid var(--line);padding:6px 8px;text-align:left}
+
+/* Responsive layout: document scrolling and separate, touch-friendly actions. */
+:root{padding:0;-webkit-text-size-adjust:100%;text-size-adjust:100%;color-scheme:light dark}
+html{scroll-padding-top:calc(68px + env(safe-area-inset-top,0px));scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+#app{min-height:100vh;min-height:100dvh;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+button,input{max-width:100%;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.top,.lh{padding-top:calc(12px + env(safe-area-inset-top,0px));background:var(--bg);z-index:5;position:sticky;top:0}
+.lh{min-height:62px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.lh b{min-width:0;overflow-wrap:anywhere}
+.x{min-height:44px;min-width:44px;padding:3px 8px;flex-shrink:0;border-radius:12px}
+.bar{min-width:0}
+.q,.th,.say,.tip,.foot{min-width:0;overflow-wrap:anywhere}
+.q h2{line-height:1.28}
+.unit>span{min-width:0;overflow-wrap:anywhere}
+.tb{flex-shrink:0;min-height:44px}
+.path .node{flex:none}
+.opt,.tok,.audio,.go,.prac{min-height:44px}
+.audio{white-space:normal;line-height:1.25}
+.audio-row{align-items:center}
+.area,.bank{min-width:0}
+.tok{overflow-wrap:anywhere}
+.stat{flex-wrap:wrap;justify-content:center}
+.th table{table-layout:fixed;font-size:clamp(14px,3.8vw,16px)}
+.th td,.th th{overflow-wrap:anywhere;word-break:normal}
+.foot{padding-bottom:14px}
+.foot[hidden]{display:none}
+.foot:not(#ft),.actionbar{position:sticky;bottom:0;z-index:4;background:var(--bg);padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--line)}
+.actionbar.ok{background:var(--gl)}
+.actionbar.no{background:var(--rl)}
+.actionbar.no .go{background:var(--r);border-color:#d33}
+#ft{scroll-margin-top:12px}
+#app[data-screen="home"]{padding-bottom:env(safe-area-inset-bottom,0px)}
+.accents{display:flex;flex-wrap:wrap;gap:6px;max-width:100%}
+.accent{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:6px 9px;min-width:42px;min-height:44px;font-size:18px;font-weight:600;flex:1}
+.accent:disabled{opacity:.55}
+@media (max-width:600px){
+  #app{max-width:560px}
+  .top{padding-left:14px;padding-right:14px;gap:8px;font-size:15px}
+  .unit{margin:12px 12px 8px;padding:12px 13px;gap:8px;border-radius:14px;font-size:16px;line-height:1.35}
+  .unit small{margin-top:3px}
+  .tb{padding:8px 9px;font-size:14px}
+  .path{flex-direction:row;justify-content:center;flex-wrap:wrap;gap:12px;padding:6px 12px 15px}
+  .path .node{width:62px;height:58px;margin-left:0!important;font-size:24px}
+  .prac{width:calc(100% - 24px);margin:7px 12px 10px;padding:12px;font-size:15px}
+  .lh{gap:9px;padding-left:10px;padding-right:12px}
+  .lh b{font-size:15px}
+  .q{gap:10px;padding:11px 14px 14px}
+  .q h2{font-size:20px}
+  .say{font-size:19px;padding:11px 12px}
+  .tip{font-size:14px;min-height:40px;padding:9px 11px}
+  .opt{font-size:17px;padding:11px 12px;min-height:50px;margin-bottom:8px}
+  .audio-row{gap:6px;margin:6px 0}
+  .audio{padding:8px 10px;font-size:14px}
+  .bank,.area{gap:7px}
+  .tok{font-size:17px;padding:8px 11px}
+  .area{min-height:62px}
+  input.t{font-size:18px;padding:12px}
+  #ft{padding:12px 14px}
+  .why{font-size:15px;margin-bottom:3px}
+  .go{font-size:16px;min-height:51px;padding:12px}
+  .foot:not(#ft),.actionbar{padding-left:14px;padding-right:14px}
+  .th{padding:0 14px 18px;font-size:16px}
+  .th h3{margin-top:18px}
+  .th td,.th th{padding:6px 5px}
+  .ex{padding:10px 12px}
+  .fin{padding:18px}
+  .stat div{padding:10px 12px}
+}
+@media (max-width:360px){
+  .unit{padding:10px;gap:6px}
+  .tb{font-size:13px;padding:7px}
+  .q,.th{padding-left:10px;padding-right:10px}
+  .audio{font-size:13px;padding:8px}
+  .accent{min-width:40px;padding:5px}
+}
+@media (max-height:440px) and (orientation:landscape){
+ .lh{position:relative}
+ .q{padding-top:6px}
+ .actionbar,.foot:not(#ft){padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+}
+#app.keyboard-open .actionbar{position:static}
+#app.keyboard-open .lh{position:relative}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body><div id="app"><div style="padding:24px;text-align:center"><h2>Французский тренажёр</h2><p>Если этот экран не исчезает, откройте сайт через Safari или Chrome (GitHub Pages). Для уроков необходим JavaScript.</p></div></div>
+<script>
+const DATA=[
+{n:"Семья",e:"👪",c:"#58cc02",t:`
+c|la mère|мама|папа,брат,сестра
+c|le père|папа|мама,дедушка,брат
+c|la sœur|сестра|брат,бабушка,мама
+c|le frère|брат|сестра,папа,дедушка
+c|le grand-père|дедушка|бабушка,папа,брат
+c|la grand-mère|бабушка|дедушка,мама,сестра
+c|Elle est sympa.|Она добрая.|Он добрый.,Она спортивная.,Она маленькая.
+c|Papa est ___ et sportif. (высокий)|grand|petit,sympa,petite
+c|Maman est petite et ___. (милая)|sympa|sportif,grand,petit
+w|Мою маму зовут Ольга|Ma mère s’appelle Olga|mon,père,appelle
+w|Моего папу зовут Лео|Mon père s’appelle Léo|ma,mère
+w|У меня есть сестра|J’ai une sœur|un,frère,est
+w|Она добрая|Elle est sympa|il,sportif
+w|Папа высокий и спортивный|Papa est grand et sportif|petit,sympa
+t|Comment s’appelle ___ père? (твой)|ton
+t|As-tu une sœur? Oui, ___ une sœur.|j’ai
+t|Elle ___ sportive. (être)|est
+`},
+{n:"Мои вкусы",e:"🍕",c:"#1cb0f6",t:`
+c|Je déteste…|Я ненавижу…|Я люблю…,Я предпочитаю…,Я не люблю…
+c|Je préfère…|Я предпочитаю…|Я люблю…,Я ненавижу…,Я не люблю…
+c|la soupe|суп|салат,пицца,багет
+c|les croissants|круассаны|багет,шоколад,суп
+c|les paysages|пейзажи|портреты,рисовать,танцевать
+c|dessiner|рисовать|танцевать,слушать,смотреть
+c|J’aime ___ chocolat.|le|la,les,l’
+c|J’aime ___ croissants.|les|le,la,l’
+c|Je n’aime pas ___ salade.|la|le,les,pas
+w|Я люблю пиццу|J’aime la pizza|le,les,déteste
+w|Я не люблю суп|Je n’aime pas la soupe|ne,le
+w|Я люблю танцевать|J’aime danser|dessiner,la
+w|Ты предпочитаешь рок|Tu préfères le rock|préfère,jazz
+w|Я ненавижу салат|Je déteste la salade|aime,le
+t|Tu ___ le jazz? (aimer)|aimes
+t|Je ___ dessiner. (préférer)|préfère
+t|Je ne déteste ___ le rap. (не ненавижу)|pas
+t|Tu ___ la soupe? (détester)|détestes
+`},
+{n:"Мой, твой, его…",e:"🎒",c:"#ce82ff",t:`
+c|C’est ___ sac. (я)|mon|ma,mes
+c|C’est ___ maison. (я)|ma|mon,mes
+c|Ce sont ___ clés. (я)|mes|mon,ma
+c|(tu) ___ chambre|ta|ton,tes
+c|le père de Marie → ___ père|son|sa,ses
+c|la mère de Paul → ___ mère|sa|son,ses
+c|les chats de Marie → ___ chats|ses|son,sa
+c|(nous) ___ chambre|notre|nos,votre
+c|(nous) ___ cahiers|nos|notre,vos
+c|(vous) ___ voiture|votre|vos,notre
+c|(ils) ___ sac|leur|leurs,son
+c|(elles) ___ clés|leurs|leur,ses
+c|___ amie (я)|mon|ma,mes
+w|Это моя комната|C’est ma chambre|mon,mes,sa
+w|Его велосипед красный|Son vélo est rouge|sa,ses,rouges
+w|Это мои ключи|Ce sont mes clés|c’est,mon
+t|(ils) ___ chiens sont petits.|leurs
+t|(tu) ___ frère préfère le rock.|ton
+`},
+{n:"Где мои вещи?",e:"📦",c:"#ff9600",t:`
+c|sur|на|под,в,перед
+c|sous|под|на,в,позади
+c|dans|в, внутри|на,под,рядом
+c|Le livre est ___ la table. (на)|sur|sous,dans
+c|Le chat est ___ la table. (под)|sous|sur,dans
+c|Les crayons sont ___ la boîte. (в)|dans|sur,sous
+c|Où ___ mon livre?|est|sont
+c|Où ___ mes clés?|sont|est
+c|Le téléphone? ___ est sur le lit.|Il|Elle,Ils,Elles
+c|La poupée? ___ est dans la boîte.|Elle|Il,Ils,Elles
+c|Les clés? ___ sont sur la table.|Elles|Ils,Il,Elle
+c|Les crayons? ___ sont dans le sac.|Ils|Elles,Il,Elle
+w|Где мой телефон|Où est mon téléphone|sont,ma
+w|Мой телефон на кровати|Mon téléphone est sur le lit|sous,la
+w|Мои карандаши в коробке|Mes crayons sont dans la boîte|est,sur
+w|Моя тетрадь не на столе|Mon cahier n’est pas sur la table|ne,sous
+t|Mes crayons ne ___ pas sur la table. (être)|sont
+t|Notre chat ___ sous le lit. (être)|est
+`},
+{n:"Дом и мебель",e:"🛋️",c:"#ff4b4b",t:`
+c|devant|перед|позади,рядом,между
+c|derrière|позади|перед,рядом,между
+c|à côté de|рядом с|между,перед,под
+c|entre… et…|между… и…|рядом с,позади,на
+c|le canapé|диван|кресло,шкаф,лампа
+c|l’armoire|шкаф|диван,кровать,стул
+c|le fauteuil|кресло|диван,шкаф,стол
+c|la salle de bains|ванная|кухня,спальня,гостиная
+c|La lampe est à côté ___ canapé.|du|de la,de l’,des
+c|La table est à côté ___ lit.|du|de la,de l’
+c|La chaise est à côté ___ armoire.|de l’|du,de la
+w|Диван в гостиной|Le canapé est dans le salon|la,sur
+w|Моя лампа рядом с кроватью|Ma lampe est à côté du lit|de,la,mon
+w|Шкаф позади кресла|L’armoire est derrière le fauteuil|devant,la
+w|Кресло между столом и шкафом|Le fauteuil est entre la table et l’armoire|devant,du
+t|La chaise est ___ la table. (перед)|devant
+t|Je ___ dans le salon. (être)|suis
+t|Nous ___ dans la cuisine. (être)|sommes
+t|Elles ___ entre la table et le lit. (être)|sont
+`},
+{n:"Жильё и дела",e:"🏠",c:"#00cd9c",t:`
+c|J’habite en ville.|Я живу в городе.|Я живу в деревне.,Я живу в лесу.
+c|J’habite à la campagne.|Я живу в деревне.|Я живу в городе.,Я живу в доме.
+c|troisième|третий|второй,первый,шестой
+c|À quel étage habites-tu ?|На каком этаже ты живёшь?|Где ты живёшь?,Что ты делаешь?
+c|je me lève|я встаю|я ложусь спать,я одеваюсь,я отдыхаю
+c|je me couche|я ложусь спать|я встаю,я одеваюсь,я отдыхаю
+c|je m’habille|я одеваюсь|я встаю,я отдыхаю,я ложусь спать
+c|Elle prépare le gâteau.|Она готовит торт.|Он готовит салат.,Она ест торт.
+c|Dans ma chambre ___ un grand lit.|il y a|il est,c’est
+w|Я живу в городе|J’habite en ville|à,campagne
+w|Я помогаю маме|J’aide ma mère|mon,père
+w|Я готовлю салат|Je prépare la salade|il,le
+w|Я живу в многоэтажном доме на третьем этаже|J’habite dans un immeuble au troisième étage|une,maison
+w|Он готовит суп|Il prépare la soupe|elle,le
+t|J’habite ___ la campagne. (в деревне)|à
+t|Elle ___ le gâteau. (préparer)|prépare
+t|Qu’est-ce que tu ___? (faire)|fais
+`}];
+const $=s=>document.querySelector(s),A=$('#app');
+let currentScreen='',homeScroll=0;
+const touchMode=()=>typeof matchMedia==='function'&&matchMedia('(pointer: coarse), (max-width: 600px)').matches;
+function screen(name){
+ if(currentScreen==='home'&&name!=='home')homeScroll=window.scrollY||0;
+ currentScreen=name;A.setAttribute('data-screen',name);A.classList.remove('keyboard-open');
+}
+function jumpTop(){window.scrollTo(0,0)}
+function updateKeyboard(){
+ const input=$('#in'),vv=window.visualViewport;
+ const open=!!(vv&&input&&document.activeElement===input&&window.innerHeight-vv.height>100);
+ A.classList.toggle('keyboard-open',open);
+}
+if(window.visualViewport){window.visualViewport.addEventListener('resize',updateKeyboard);window.visualViewport.addEventListener('scroll',updateKeyboard)}
+
+const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const nz=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.?!,…]/g,'').replace(/\s+/g,' ').trim();
+const na=s=>nz(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const DICT={};`le=артикль м.р.|la=артикль ж.р.|les=артикль мн.ч.|l'=артикль перед гласной|un=один (м.р.)|une=один (ж.р.)|des=артикль мн.ч.|du=de + le|au=à + le (в, на)|et=и|ou=или|oui=да|non=нет|pas=не (вторая часть отрицания)|ne=не|n'=не (перед гласной)|je=я|tu=ты|il=он|elle=она|nous=мы|vous=вы|ils=они (м.р.)|elles=они (ж.р.)|j'=я (перед гласной)|c'=это (перед гласной)|s'=себя|m'=себя|qu'=что|me=себя|y=там (il y a = есть)|toi=ты (с ударением)|est=есть, является|sont=есть (мн.ч.)|suis=я есть|es=ты есть|sommes=мы есть|êtes=вы есть|ai=(я) имею|as=(ты) имеешь|a=(он/она) имеет|aime=люблю / любит|aimes=любишь|préfère=предпочитаю|préfères=предпочитаешь|déteste=ненавижу|détestes=ненавидишь|habite=живу|habites=живёшь|appelle=зовут|prépare=готовлю / готовит|aide=помогаю|fais=делаешь|lève=встаю|couche=ложусь|habille=одеваюсь|repose=отдыхаю|aimer=любить|préférer=предпочитать|détester=ненавидеть|être=быть|préparer=готовить|faire=делать|danser=танцевать|dessiner=рисовать|mon=мой (м.р.)|ma=моя (ж.р.)|mes=мои|ton=твой (м.р.)|ta=твоя (ж.р.)|tes=твои|son=его / её (м.р.)|sa=его / её (ж.р.)|ses=его / её (мн.ч.)|notre=наш / наша|nos=наши|votre=ваш / ваша|vos=ваши|leur=их (ед.ч.)|leurs=их (мн.ч.)|ce=это|mère=мама|père=папа|frère=брат|sœur=сестра|grand-père=дедушка|grand-mère=бабушка|papa=папа|maman=мама|amie=подруга|chat=кот|chats=коты|chien=собака|chiens=собаки|sac=сумка|maison=дом|clés=ключи|chambre=комната, спальня|cahier=тетрадь|cahiers=тетради|voiture=машина|vélo=велосипед|livre=книга|table=стол|crayons=карандаши|boîte=коробка|téléphone=телефон|lit=кровать|poupée=кукла|canapé=диван|armoire=шкаф|fauteuil=кресло|lampe=лампа|chaise=стул|salon=гостиная|cuisine=кухня|salle=зал, комната|bains=ванна (salle de bains — ванная)|ville=город|campagne=деревня|immeuble=многоэтажный дом|étage=этаж|gâteau=торт|salade=салат|soupe=суп|pizza=пицца|chocolat=шоколад|croissants=круассаны|jazz=джаз|rock=рок|rap=рэп|paysages=пейзажи|grand=большой, высокий|petit=маленький|petite=маленькая|petits=маленькие|sympa=добрый, милый|sportif=спортивный|sportive=спортивная|rouge=красный|troisième=третий|sur=на|sous=под|dans=в, внутри|devant=перед|derrière=позади|à=в, к|côté=сторона (à côté de — рядом с)|de=из, от, чей-то|entre=между|en=в (en ville — в городе)|où=где|comment=как|quel=какой|que=что|qu'est-ce=что|as-tu=у тебя есть…?|habites-tu=ты живёшь?|j'ai=у меня есть|j'aime=я люблю|j'habite=я живу|j'aide=я помогаю|c'est=это|n'est=не есть|n'aime=не люблю|s'appelle=зовут|m'habille=я одеваюсь|l'armoire=шкаф|marie=имя|paul=имя|olga=имя|léo=имя`.split('|').forEach(x=>{const i=x.indexOf('=');DICT[x.slice(0,i)]=x.slice(i+1)});
+Object.assign(DICT,{"sympa":"милый, приятный","sportifs":"спортивные","grande":"большая, высокая","petits":"маленькие","rouges":"красные","art":"искусство","parents":"родители","clé":"ключ","crayon":"карандаш","paysage":"пейзаж","armoire":"шкаф","appartement":"квартира","premier":"первый","deuxième":"второй","trois":"три","deux":"два","lever":"вставать","coucher":"ложиться спать","habiller":"одевать","habiter":"жить","aider":"помогать","fait":"делает","quel":"какой","quel étage":"какой этаж","habites-tu":"ты живёшь?","est-ce":"вопросительная конструкция"});
+const tr=w=>{const k=nz(w);if(DICT[k])return w+' — '+DICT[k];const m=k.match(/^([a-zàâçéèêëîïôûùüÿœ]+')(.+)$/);if(m&&(DICT[m[1]]||DICT[m[2]]))return m[1]+' — '+(DICT[m[1]]||'?')+'; '+m[2]+' — '+(DICT[m[2]]||'?');return w+' — (нет в словаре)'};
+const wrapFr=t=>t.split(/(\([^)]*\))/g).map(part=>part.startsWith("(")?esc(part):part.replace(/[A-Za-zÀ-ÿŒœ]+(?:[’'-][A-Za-zÀ-ÿŒœ]+)*/g,m=>`<span class="wd" data-w="${esc(m)}">${esc(m)}</span>`)).join("");
+const showTip=w=>{const t=document.getElementById('tip');if(t){t.textContent=tr(w);speak(w)}};
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function audioButton(t,slow=false){return `<button type="button" class="audio" data-audio="${esc(t)}" data-slow="${slow?1:0}" aria-label="${slow?'Произнести медленно':'Прослушать'}">${slow?'🐢 Медленно':'🔊 Слушать'}</button>`}
+const ex=(f,r)=>`<div class="ex"><b>${f}</b> — ${r} ${audioButton(f)}</div>`;
+const TH=[
+`<h3>Слова про семью</h3><div class="ex"><b>le père</b> — папа · <b>la mère</b> — мама<br><b>le frère</b> — брат · <b>la sœur</b> — сестра<br><b>le grand-père</b> — дедушка · <b>la grand-mère</b> — бабушка<br><b>les parents</b> — родители</div>
+<h3>Как зовут</h3><p>Спрашиваем: <b>Comment s’appelle ta mère ?</b><br>Отвечаем: <b>Ma mère s’appelle Olga.</b></p>
+<p>Перед словом ставим «мой»: <b>mon</b> для мужского слова (mon père), <b>ma</b> для женского (ma mère). «Твой» — ton / ta.</p>
+<h3>Какой он, какая она</h3><p><b>Il est</b> — он есть, <b>elle est</b> — она есть. Дальше слово-описание: <b>Papa est grand</b> (высокий), <b>Maman est petite</b> (маленькая).</p>
+<p>Про женщину к слову часто добавляется <b>-e</b>: petit → petit<b>e</b>, sportif → sportiv<b>e</b>. Слово <b>sympa</b> не меняется.</p>
+<h3>Есть ли брат или сестра</h3>${ex('As-tu un frère ?','У тебя есть брат?')}${ex('Oui, j’ai une sœur.','Да, у меня есть сестра.')}<p>Брат — <b>un</b> frère, сестра — <b>une</b> sœur.</p>`,
+`<h3>Три главных глагола</h3><table><tr><th></th><th>любить</th><th>предпочитать</th><th>ненавидеть</th></tr><tr><td>я</td><td>j’aime</td><td>je préfère</td><td>je déteste</td></tr><tr><td>ты</td><td>tu aimes</td><td>tu préfères</td><td>tu détestes</td></tr></table>
+<p>Перед гласной <b>je</b> превращается в <b>j’</b>: j’aime.</p>
+<h3>Что идёт после глагола</h3><p>Если это предмет — нужен артикль: <b>le</b> (м.р.), <b>la</b> (ж.р.), <b>les</b> (мн.ч.), <b>l’</b> (перед гласной).</p>${ex('J’aime la pizza.','Я люблю пиццу.')}${ex('J’aime les croissants.','Я люблю круассаны.')}
+<p>Если это действие — ставим глагол в начальной форме: <b>J’aime danser.</b> (Я люблю танцевать.)</p>
+<h3>«Не люблю»</h3><p>Глагол «зажимаем» между <b>ne</b> и <b>pas</b>. Перед гласной <b>ne</b> → <b>n’</b>. Определённый артикль при выражении вкуса остаётся.</p>${ex('Je n’aime pas la soupe.','Я не люблю суп.')}${ex('Je ne déteste pas le rap.','Я не ненавижу рэп.')}
+<h3>Выбор из двух</h3>${ex('Tu préfères les chats ou les chiens ?','Ты предпочитаешь кошек или собак?')}<p>Отвечаем: <b>Je préfère les chats.</b> Вернуть вопрос: <b>Et toi ?</b></p>`,
+`<h3>Главное правило</h3><p>По-французски <b>слово «мой/твой…» согласуется с предметом</b>, а не с хозяином. Смотрим: предмет мужской, женский или их несколько?</p>
+<table><tr><th>чей</th><th>м.р.</th><th>ж.р.</th><th>мн.ч.</th></tr><tr><td>я</td><td>mon</td><td>ma</td><td>mes</td></tr><tr><td>ты</td><td>ton</td><td>ta</td><td>tes</td></tr><tr><td>он / она</td><td>son</td><td>sa</td><td>ses</td></tr><tr><td>мы</td><td colspan="2">notre</td><td>nos</td></tr><tr><td>вы</td><td colspan="2">votre</td><td>vos</td></tr><tr><td>они</td><td colspan="2">leur</td><td>leurs</td></tr></table>
+<h3>Как выбрать</h3><p>1) Кто хозяин (я, ты…)? 2) Что за предмет: <b>le sac</b> → mon sac, <b>la maison</b> → ma maison, <b>les clés</b> → mes clés.</p>
+<h3>Son, sa, ses = «его» и «её»</h3><p>Не важно, мужчина владелец или женщина. <b>son père</b> — его или её папа. Смотрим только на слово после: <b>sa mère</b>, <b>ses chats</b>.</p>
+<h3>Исключение</h3><p>Перед гласной даже женское слово берёт <b>mon / ton / son</b>: <b>mon amie</b> (моя подруга).</p>
+<h3>Много хозяев</h3><p><b>leur</b> — один предмет, <b>leurs</b> — несколько: leur chien, leurs chiens.</p>`,
+`<h3>Где?</h3><p>Один предмет: <b>Où est</b> mon livre ? Несколько: <b>Où sont</b> mes clés ?</p>
+<h3>Три предлога</h3><table><tr><td><b>sur</b></td><td>на</td><td>sur la table</td></tr><tr><td><b>sous</b></td><td>под</td><td>sous la table</td></tr><tr><td><b>dans</b></td><td>в, внутри</td><td>dans la boîte</td></tr></table>
+<h3>Ответ короче</h3><p>Название заменяем словом: <b>il</b> (м.р.), <b>elle</b> (ж.р.), <b>ils</b> (несколько, м.р.), <b>elles</b> (несколько, ж.р.).</p>${ex('Où est le livre ? Il est sur la table.','Где книга? Она на столе.')}${ex('Où sont les clés ? Elles sont sur le lit.','Где ключи? Они на кровати.')}
+<h3>Если ты ошибся</h3><p>Ставим <b>n’est pas</b> (один) или <b>ne sont pas</b> (несколько) и называем правильное место.</p>${ex('Mon cahier n’est pas sur la table. Il est sous la chaise.','Моей тетради нет на столе. Она под стулом.')}`,
+`<h3>Новые предлоги</h3><table><tr><td><b>devant</b></td><td>перед</td></tr><tr><td><b>derrière</b></td><td>позади</td></tr><tr><td><b>à côté de</b></td><td>рядом с</td></tr><tr><td><b>entre … et …</b></td><td>между … и …</td></tr></table>
+<h3>À côté de + артикль</h3><p><b>de</b> «слипается» с le и les:</p><table><tr><td>de + le</td><td><b>du</b></td><td>à côté du lit</td></tr><tr><td>de + les</td><td><b>des</b></td><td>à côté des chaises</td></tr><tr><td>de + la</td><td>de la</td><td>à côté de la table</td></tr><tr><td>de + l’</td><td>de l’</td><td>à côté de l’armoire</td></tr></table>
+<h3>Комнаты и мебель</h3><div class="ex">le salon — гостиная · la cuisine — кухня<br>la chambre — спальня · la salle de bains — ванная<br>le canapé — диван · le fauteuil — кресло · l’armoire — шкаф · la lampe — лампа</div>
+<h3>Глагол être (быть)</h3><table><tr><td>je suis</td><td>nous sommes</td></tr><tr><td>tu es</td><td>vous êtes</td></tr><tr><td>il / elle est</td><td>ils / elles sont</td></tr></table>${ex('Je suis dans le salon.','Я в гостиной.')}`,
+`<h3>Где ты живёшь</h3>${ex('J’habite en ville.','Я живу в городе.')}${ex('J’habite à la campagne.','Я живу в деревне.')}<p>«В городе» — <b>en</b> ville, «в деревне» — <b>à</b> la campagne. Просто запомни.</p>
+<h3>Дом или квартира</h3><p><b>une maison</b> — дом, <b>un immeuble</b> — многоэтажка, <b>un appartement</b> — квартира.</p>${ex('J’habite dans un immeuble au troisième étage.','Я живу в многоэтажке на третьем этаже.')}
+<h3>Номер этажа</h3><p>К числу добавляем <b>-ième</b>: deux → <b>deuxième</b>, trois → <b>troisième</b>. Первый особенный: <b>premier</b>.</p>
+<h3>Что есть в комнате</h3><p><b>Il y a</b> = «есть», подходит и для одного, и для нескольких: <b>Dans ma chambre il y a un grand lit.</b></p>
+<h3>Что я делаю</h3><div class="ex">je me lève — я встаю<br>je m’habille — я одеваюсь<br>je me repose — я отдыхаю<br>je me couche — я ложусь спать<br>je prépare la salade — я готовлю салат<br>j’aide ma mère — я помогаю маме</div><p>Вопрос: <b>Qu’est-ce que tu fais ?</b> — Что ты делаешь?</p>`];
+const EXTRA = [
+`<h3>Артикли и существительные</h3><p><b>Le</b> и <b>la</b> — определённые артикли для мужского и женского рода. <b>Un</b> и <b>une</b> — неопределённые. Запоминай слово вместе с артиклем: <b>le frère</b>, <b>la sœur</b>. После <b>mon / ma / ton / ta</b> дополнительный артикль не нужен.</p>
+<h3>Глаголы être и avoir</h3><table><tr><th>местоимение</th><th>être (быть)</th><th>avoir (иметь)</th></tr><tr><td>je</td><td>je suis</td><td>j’ai</td></tr><tr><td>tu</td><td>tu es</td><td>tu as</td></tr><tr><td>il / elle</td><td>il / elle est</td><td>il / elle a</td></tr></table><p>Во французском предложении обычно нужно произнести и подлежащее, и глагол, даже если в русском «есть» опускается.</p>${ex('Elle est sportive.', 'Она спортивная.')}${ex('J’ai une sœur.', 'У меня есть сестра.')}
+<h3>Вопрос и ответ</h3><p><b>As-tu… ?</b> — вопрос с перестановкой: as + tu, через дефис. В ответе порядок обычный: <b>Oui, j’ai…</b>. <b>S’appeler</b> — зваться: <b>Ma mère s’appelle Olga</b>. Перед гласной <b>se</b> сокращается до <b>s’</b>.</p>`,
+`<h3>Словарь: еда, музыка, занятия</h3><div class="ex">le chocolat — шоколад · la soupe — суп · la salade — салат<br>la pizza — пицца · les croissants — круассаны<br>le jazz — джаз · le rock — рок · le rap — рэп<br>les paysages — пейзажи · dessiner — рисовать · danser — танцевать</div>
+<h3>Почему aimes, préfères, détestes?</h3><p>У этих глаголов в настоящем времени с <b>je</b> окончание <b>-e</b>, с <b>tu</b> — <b>-es</b>. У préférer меняется и ударный знак: <b>je préfère / tu préfères</b>. Окончание -s в этих формах обычно не произносится.</p>
+<p>Когда говорим о вкусе в целом, используем определённый артикль: <b>le chocolat</b>, <b>la salade</b>, <b>les croissants</b>. Перед гласной или немым h — <b>l’</b>: <b>J’aime l’art.</b></p>`,
+`<h3>Род и число в примерах</h3><div class="ex">le sac — сумка · le vélo — велосипед · le frère — брат<br>la chambre — комната · la maison — дом · la voiture — машина<br>les clés — ключи · les cahiers — тетради · les chats — коты · les chiens — собаки</div>
+<p><b>C’est</b> употребляем для представления одного предмета, <b>ce sont</b> — нескольких (нормативная письменная речь).</p>${ex('C’est ma chambre.', 'Это моя комната.')}${ex('Ce sont mes clés.', 'Это мои ключи.')}
+<h3>Согласование прилагательных</h3><p>Окончание прилагательного зависит от описываемого существительного: <b>un petit chien / des petits chiens</b>. Слово rouge в единственном числе одинаково для обоих родов, а во множественном — rouges. После притяжательного слова артикль не ставим: <b>son vélo</b>, не son le vélo.</p>`,
+`<h3>Слова для упражнений</h3><div class="ex">le livre — книга · le téléphone — телефон · le lit — кровать<br>la table — стол · la boîte — коробка · la poupée — кукла<br>les clés — ключи · les crayons — карандаши · le cahier — тетрадь</div>
+<p>Род во французском не обязательно совпадает с русским: книга — <b>le livre</b> (м.р.), поэтому местоимение <b>il</b>. Ключи — <b>les clés</b> (мн.ч., ж.р., одна — la clé), значит <b>elles</b>.</p>
+<h3>Место и отрицание</h3><p>После sur, sous и dans обычно требуется артикль или притяжательное слово: <b>sur la table</b>, <b>dans mon sac</b>. <b>Ne</b> становится <b>n’</b> перед гласной: <b>n’est pas</b>, но <b>ne sont pas</b>.</p>${ex('Notre chat est sous le lit.', 'Наш кот под кроватью.')}${ex('Mes crayons ne sont pas sur la table.', 'Мои карандаши не на столе.')}`,
+`<h3>Предлоги с двумя предметами</h3><p>После <b>devant</b>, <b>derrière</b>, <b>entre</b> дополнительное de не ставим. У <b>à côté de</b> предлог de обязателен. Перед артиклем l’ следующего слова пробел после апострофа не пишем.</p>${ex('La chaise est à côté de l’armoire.', 'Стул рядом со шкафом.')}${ex('Le fauteuil est entre la table et l’armoire.', 'Кресло между столом и шкафом.')}
+<p><b>La salle de bains</b> — ванная комната; <b>le salon</b> — гостиная. В предложении «предмет + être + место» выбирай форму être по подлежащему, не по предмету после предлога: <b>Elles sont entre la table et le lit.</b></p>`,
+`<h3>Как сказать этаж</h3><p>Вопрос: <b>À quel étage habites-tu ?</b> — На каком этаже ты живёшь? В ответе <b>au</b> = à + le: <b>au troisième étage</b>. Во Франции rez-de-chaussée — этаж на уровне земли, premier étage — следующий над ним.</p>
+<h3>Возвратные глаголы</h3><p>В словаре: <b>se lever</b> (вставать), <b>se coucher</b> (ложиться), <b>s’habiller</b> (одеваться). С je ставим <b>me</b>, с tu — <b>te</b>, с il / elle — <b>se</b>. Перед гласной или немым h: m’, t’, s’.</p><table><tr><th>я</th><th>ты</th><th>он / она</th></tr><tr><td>je me lève</td><td>tu te lèves</td><td>il se lève</td></tr><tr><td>je me couche</td><td>tu te couches</td><td>elle se couche</td></tr><tr><td>je m’habille</td><td>tu t’habilles</td><td>elle s’habille</td></tr></table>
+<h3>Préparer, aider, faire</h3><p>Préparer и aider — глаголы на -er: je prépare, tu prépares, elle prépare; j’aide, tu aides, il aide. После aider прямое дополнение без à: <b>j’aide ma mère</b>.</p><p><b>Faire</b> — неправильный глагол: <b>je fais, tu fais, il / elle fait</b>. В вопросе <b>Qu’est-ce que tu fais ?</b> после qu’est-ce que остаётся обычный порядок tu + fais.</p>
+<p><b>Il y a</b> — устойчивое выражение, не меняется с числом предметов: <b>Il y a un lit / Il y a deux lits.</b> Не путай с il est («он находится») и c’est («это»).</p>`
+];
+function theory(ui,li){screen("theory");cancelSpeech();const u=DATA[ui],go=li!=null;A.innerHTML=`<div class="lh"><button class="x" aria-label="Назад" onclick="home()">←</button><b>${u.e} ${u.n}: теория</b></div><div class="th">${TH[ui]}${EXTRA[ui]}</div><div class="foot"><button class="go" onclick="${go?`S.seen[${ui}]=1;save();start(${ui},${li})`:'home()'}">${go?'Понятно, начать урок':'Назад'}</button></div>`;window.scrollTo(0,0)}
+const parse=t=>t.trim().split('\n').map(l=>{const p=l.split('|');return{t:p[0],q:p[1],a:p[2],x:(p[3]||'').split(',').filter(Boolean)}});
+const WHY=[
+  [
+    "la mère — мама, мать. Артикль la указывает на женский род.",
+    "le père — папа, отец. Артикль le указывает на мужской род.",
+    "la sœur — сестра. Слово женского рода; œ — лигатура (соединённые o и e).",
+    "le frère — брат, мужской род. Запоминай вместе с le.",
+    "le grand-père — дедушка. Grand-père пишется через дефис, мужской род.",
+    "la grand-mère — бабушка. В этом устойчивом слове grand не получает -e.",
+    "Elle — она, est — форма être. Sympa означает «милый, приятный» и не меняется по роду.",
+    "Grand — высокий. Papa — мужской род, поэтому grand, а не grande. Et — «и».",
+    "Sympa — милый/милая. Maman — женский род, petite согласуется с ним, а sympa не меняется.",
+    "Mère — женского рода, поэтому ma. S’appelle — «зовут», используется с elle и ma mère.",
+    "Père — мужского рода, поэтому mon. Mon père s’appelle… — моего папу зовут…",
+    "J’ai = je + ai, «у меня есть». Une sœur — сестра, женский род.",
+    "Elle — она, est — форма être. Sympa подходит для обоих родов.",
+    "Papa — мужской род: grand и sportif. Между двумя описаниями ставим et.",
+    "Ton означает «твой» перед мужским существительным le père. S’appelle — «зовут».",
+    "Вопрос as-tu («у тебя есть?») — ответ oui, j’ai («да, у меня есть»). Une sœur — сестра.",
+    "С elle глагол être принимает форму est. Sportive — женская форма sportif."
+  ],
+  [
+    "Je déteste — «я ненавижу». Détester сильнее, чем ne pas aimer («не любить»).",
+    "Je préfère — «я предпочитаю». С je у préférer форма préfère.",
+    "La soupe — суп. Во французском soupe женского рода, несмотря на русский род слова «суп».",
+    "Les croissants — круассаны. Les — определённый артикль множественного числа.",
+    "Les paysages — пейзажи. Один пейзаж — le paysage.",
+    "Dessiner — рисовать. Это инфинитив, то есть начальная форма глагола.",
+    "Chocolat мужского рода: le chocolat. После aimer при выражении общего вкуса нужен артикль.",
+    "Croissants — множественное число, поэтому les. Le / la используются в единственном числе.",
+    "Salade женского рода: la salade. Отрицание не меняет этот определённый артикль.",
+    "J’aime = je + aime. Pizza женского рода, поэтому la pizza.",
+    "Не любить — ne pas aimer. Перед гласной ne превращается в n’: je n’aime pas la soupe.",
+    "После aimer в значении «любить делать» следующий глагол в инфинитиве: danser, без артикля.",
+    "С tu форма préférer — préfères, с je — préfère. Rock мужского рода: le rock.",
+    "Je déteste — я ненавижу; salade женского рода — la salade.",
+    "С tu глагол aimer получает окончание -es: tu aimes.",
+    "С je форма préférer — préfère. Dessiner остаётся в инфинитиве.",
+    "Отрицание строится ne + глагол + pas: Je ne déteste pas le rap.",
+    "С tu у détester окончание -es: tu détestes."
+  ],
+  [
+    "Sac мужского рода и один, поэтому mon. C’est — это.",
+    "Maison женского рода и одна, поэтому ma.",
+    "Clés — несколько ключей, используем mes. Ce sont — это (несколько предметов).",
+    "Chambre — женского рода, одна. Для tu выбираем ta.",
+    "Son père — её или его отец. Père мужского рода, поэтому son независимо от пола владельца.",
+    "Sa mère — его или её мама. Mère женского рода, поэтому sa.",
+    "Chats — множественное число, поэтому ses. Пол владельца не меняет форму.",
+    "Notre означает «наш/наша» перед одним предметом любого рода: notre chambre.",
+    "Nos — наши перед несколькими предметами: nos cahiers.",
+    "Votre — ваш/ваша перед одним предметом любого рода: votre voiture.",
+    "Leur — их, когда предмет один: leur sac. Leurs — для нескольких.",
+    "Leurs — их перед несколькими предметами: leurs clés.",
+    "Amie женского рода, но начинается с гласной: перед ней mon, а не ma, чтобы избежать стечения гласных.",
+    "C’est — это, ma chambre — моя комната. Chambre женского рода, артикль не нужен.",
+    "Vélo — мужской род, поэтому son. Est — форма être для одного предмета; rouge — в единственном числе.",
+    "Clés — множественное число, поэтому mes. Для представления нескольких предметов — ce sont.",
+    "Chiens — несколько собак, значит leurs. Petits тоже во множественном числе.",
+    "Frère — мужской род, один брат; с tu выбираем ton. Frère préfère — третье лицо единственного числа."
+  ],
+  [
+    "Sur — на поверхности: sur la table — на столе.",
+    "Sous — под чем-либо: sous le lit — под кроватью.",
+    "Dans — внутри, в пределах: dans la boîte — в коробке.",
+    "На столе — sur la table. Livre мужского рода; est — форма être для одного предмета.",
+    "Под столом — sous la table. Chat — один кот, поэтому est.",
+    "Внутри коробки — dans la boîte. Crayons во множественном числе, поэтому sont.",
+    "Mon livre — одна книга, поэтому est. Où — где.",
+    "Mes clés — несколько ключей, поэтому sont. Où sont… ? — где находятся…?",
+    "Téléphone мужского рода (le téléphone), поэтому заменяем на il.",
+    "Poupée женского рода (la poupée), поэтому elle.",
+    "Clés — множественное число женского рода (la clé → les clés), поэтому elles.",
+    "Crayons — множественное число мужского рода (le crayon → les crayons), поэтому ils.",
+    "Où — где, est — для одного предмета, mon téléphone — мой телефон (м.р.).",
+    "Mon téléphone — мой телефон; est — находится; sur le lit — на кровати.",
+    "Mes crayons — мои карандаши, sont — находятся (мн.ч.), dans la boîte — в коробке.",
+    "Mon cahier — моя тетрадь (по-французски мужской род). N’est pas — отрицание être в единственном числе.",
+    "Crayons — множественное число, поэтому sont. Отрицание: ne sont pas.",
+    "Notre chat — наш кот (один), поэтому est. Sous le lit — под кроватью."
+  ],
+  [
+    "Devant — перед чем-либо: devant la table.",
+    "Derrière — позади, за: derrière le fauteuil.",
+    "À côté de — рядом с. De обязательно: à côté du lit = рядом с кроватью.",
+    "Entre A et B — между A и B. Et — союз «и».",
+    "Le canapé — диван, существительное мужского рода.",
+    "L’armoire — шкаф. Слово женского рода; la перед гласной сокращается до l’.",
+    "Le fauteuil — кресло, существительное мужского рода.",
+    "La salle de bains — ванная комната. Устойчивое название, bains пишется с -s.",
+    "Canapé мужского рода: le canapé. De + le = du, поэтому à côté du canapé.",
+    "Lit мужского рода: le lit. De + le = du, поэтому à côté du lit.",
+    "Armoire начинается с гласной: l’armoire. De + l’ остаются отдельными, поэтому de l’armoire.",
+    "Le canapé — диван. Est — находится, dans le salon — в гостиной.",
+    "Lampe женского рода, поэтому ma. À côté du lit — рядом с кроватью, du = de + le.",
+    "L’armoire — шкаф, est — находится; derrière le fauteuil — позади кресла.",
+    "Le fauteuil — кресло; entre la table et l’armoire — между столом и шкафом.",
+    "Перед столом — devant la table. После devant не нужно добавлять de.",
+    "С je форма être — suis. Dans le salon — в гостиной.",
+    "С nous форма être — sommes. Dans la cuisine — на кухне.",
+    "С elles форма être — sont. Entre la table et le lit — между столом и кроватью."
+  ],
+  [
+    "J’habite = je habite с сокращением перед немым h. En ville — устойчивое выражение «в городе».",
+    "À la campagne — устойчивое выражение «в деревне, за городом».",
+    "Trois — три, troisième — третий. Для большинства порядковых числительных добавляем -ième.",
+    "À quel étage — на каком этаже. Habites-tu — вопрос с перестановкой глагола и tu через дефис.",
+    "Se lever — вставать. С je: je me lève. Обрати внимание на è.",
+    "Se coucher — ложиться спать. С je: je me couche.",
+    "S’habiller — одеваться. С je: je m’habille, me сокращается перед немым h.",
+    "Elle — она, prépare — готовит, le gâteau — торт (мужской род).",
+    "Il y a означает «имеется, есть», не меняется с числом предметов. Dans ma chambre — в моей комнате.",
+    "En ville — устойчивое выражение «в городе». J’habite — я живу.",
+    "J’aide — я помогаю. Aider требует прямое дополнение без à: ma mère — моей маме.",
+    "Je prépare — я готовлю. Salade женского рода: la salade.",
+    "Dans un immeuble — в многоэтажном доме; au troisième étage — на третьем этаже. Au = à + le.",
+    "Il prépare — он готовит (третье лицо). Soupe женского рода, поэтому la soupe.",
+    "À la campagne — устойчивое выражение «в деревне».",
+    "С elle у préparer окончание -e: elle prépare. Gâteau мужского рода: le gâteau.",
+    "Faire — неправильный глагол: je fais, tu fais, il fait. Qu’est-ce que tu fais ? — что ты делаешь?"
+  ]
+];
+DATA.forEach((u,ui)=>{u.items=parse(u.t);u.items.forEach((i,j)=>{i.u=ui;i.why=WHY[ui][j]});const L=Math.ceil(u.items.length/8),z=Math.ceil(u.items.length/L);u.ls=[];for(let i=0;i<L;i++)u.ls.push(u.items.slice(i*z,(i+1)*z))});
+let S={seen:{},done:{},xp:0,streak:0,last:''};
+try{Object.assign(S,JSON.parse(localStorage.getItem('frduo')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('frduo',JSON.stringify(S))}catch(e){}};
+let LOG=[];try{LOG=JSON.parse(localStorage.getItem('frduo_log')||'[]')}catch(e){}
+const logEv=e=>{LOG.push(e);if(LOG.length>3000)LOG.shift();try{localStorage.setItem('frduo_log',JSON.stringify(LOG))}catch(x){}};
+function report(){
+const acc=a=>a.length?Math.round(100*a.filter(e=>e.correct).length/a.length):null;
+const grp=f=>{const m={};LOG.forEach(e=>{(m[f(e)]=m[f(e)]||[]).push(e)});return Object.values(m)};
+const byUnit=grp(e=>e.unit).map(a=>({unit:a[0].unit,attempts:a.length,accuracy_percent:acc(a)}));
+const byType=grp(e=>e.type).map(a=>({type:a[0].type,attempts:a.length,accuracy_percent:acc(a)}));
+const items=grp(e=>e.type+'|'+e.question+'|'+e.expected).map(a=>({unit:a[0].unit,type:a[0].type,question:a[0].question,expected:a[0].expected,attempts:a.length,errors:a.filter(e=>!e.correct).length,recent_wrong_answers:[...new Set(a.filter(e=>!e.correct).map(e=>e.answer))].slice(-3),avg_seconds:Math.round(10*a.reduce((t,e)=>t+e.sec,0)/a.length)/10})).filter(i=>i.errors>0).sort((x,y)=>y.errors/y.attempts-x.errors/x.attempts||y.errors-x.errors).slice(0,25);
+return{format:'french-trainer-history-v1',readme:'Ошибки ученика в тренажёре по французскому A0–A1. by_unit/by_exercise_type — точность, weak_items — слабые задания (expected — верный ответ, recent_wrong_answers — что отвечал), recent_mistakes — последние ошибки.',exported_at:new Date().toISOString(),totals:{answers:LOG.length,accuracy_percent:acc(LOG),xp:S.xp,streak_days:S.streak,lessons_completed:Object.keys(S.done).length},by_unit:byUnit,by_exercise_type:byType,weak_items:items,recent_mistakes:LOG.filter(e=>!e.correct).slice(-30).map(e=>({unit:e.unit,q:e.question,exp:e.expected,got:e.answer}))}}
+function exportData(copy){
+const txt=JSON.stringify(report());
+if(copy){(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>alert('История скопирована. Вставь её в чат с ИИ.'),()=>alert('Не удалось скопировать, используй кнопку «Скачать».'));return}
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download='french-history-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove()}
+const synth=window.speechSynthesis;
+let speechTimer,activeSpeech;
+const cleanFr=t=>t.replace(/\([^)]*\)/g,'').replace(/…/g,' ').replace(/\s+/g,' ').trim();
+const cancelSpeech=()=>{clearTimeout(speechTimer);try{if(synth&&typeof synth.cancel==='function')synth.cancel()}catch(e){}activeSpeech=null};
+const frenchVoice=()=>{
+ if(!synth)return null;
+ const score=v=>{const n=v.name.toLowerCase(),l=v.lang.toLowerCase().replace('_','-');return (l==='fr-fr'?100:0)+(/natural|neural|online|premium|enhanced/.test(n)?30:0)+(/google/.test(n)?10:0)};
+ return synth.getVoices().filter(v=>/^fr(?:[-_]|$)/i.test(v.lang)).sort((a,b)=>score(b)-score(a))[0]||null;
+};
+function speak(t,slow=false){
+ t=cleanFr(t);if(!t||/___|[а-яё]/i.test(t))return;
+ cancelSpeech();
+ if(!synth||!window.SpeechSynthesisUtterance){showAudioStatus('В этом браузере озвучка недоступна.');return}
+ try{
+ const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';const v=frenchVoice();if(v){u.voice=v;u.lang=v.lang}
+ u.rate=slow?0.65:0.85;u.pitch=1;activeSpeech=u;
+ u.onend=()=>{if(activeSpeech===u)activeSpeech=null};
+ u.onerror=e=>{if(activeSpeech===u&&e.error!=='interrupted'&&e.error!=='canceled')showAudioStatus('Не удалось воспроизвести. Проверь французский голос в настройках устройства или браузера.')};
+ synth.speak(u);
+ }catch(e){showAudioStatus('Озвучка недоступна.')}
+}
+function showAudioStatus(msg){const el=$('#audio-status');if(el)el.textContent=msg;else {const q=$('#q')||$('.th');if(q){let p=q.querySelector('.audio-status');if(!p){p=document.createElement('p');p.className='audio-status';p.setAttribute('role','status');q.append(p)}p.textContent=msg}}}
+// Voice discovery must never prevent the trainer from starting.
+try{if(synth&&typeof synth.getVoices==='function'){synth.getVoices();if(typeof synth.addEventListener==='function')synth.addEventListener('voiceschanged',()=>{try{synth.getVoices()}catch(e){}})}}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-audio]');if(b)speak(b.dataset.audio,b.dataset.slow==='1')});
+function fullFrench(it){
+ if(it.t==='w')return it.a;
+ if(it.q.includes('___')){
+   let q=it.q.includes('→')?it.q.split('→').pop():it.q;
+   return cleanFr(q.replace('___',it.a)).replace(/([’'])\s+/g,'$1');
+ }
+ return cleanFr(it.q);
+}
+const isFr=t=>/[a-zàâçéèêëîïôûùüÿœ]/i.test(t);
+
+function home(){
+screen("home");cancelSpeech();let h=`<div class="top"><span>🔥 ${S.streak}</span><span>⭐ ${S.xp} XP</span><span>❤️ 5</span></div>`;
+let prev=true;
+DATA.forEach((u,ui)=>{
+h+=`<div class="unit" style="background:${u.c}"><span>Раздел ${ui+1}: ${u.n}<small>${u.e} ${u.items.length} заданий</small></span><button class="tb" onclick="theory(${ui})">📖 Теория</button></div><div class="path">`;
+u.ls.forEach((l,li)=>{const id=ui+'-'+li,ok=S.done[id],open=prev;const off=[0,36,0,-36][li%4];
+h+=`<button class="node ${open?'':'lock'}" aria-label="Раздел ${ui+1}, урок ${li+1}${ok?', пройден':open?'':', закрыт'}" style="background:${ok?'#ffc800':u.c};margin-left:${off*2}px" ${open?`onclick="start(${ui},${li})"`:'disabled'}>${ok?'⭐':open?u.e:'🔒'}</button>`;prev=!!ok});
+h+='</div>'});
+h+=`<button class="prac" data-audio="Bonjour ! Je parle français.">🔊 Проверить французскую озвучку</button><div class="audio-status" id="audio-status" role="status"></div><button class="prac" onclick="start(-1)">🎲 Тренировка: всё вместе (10 заданий)</button><button class="prac" onclick="exportData(0)">📤 Скачать историю ответов</button><button class="prac" onclick="exportData(1)">📋 Скопировать историю</button>`;
+A.innerHTML=h;window.scrollTo(0,homeScroll)}
+
+let L;
+function start(ui,li){
+if(ui>=0&&li==0&&!S.seen[ui])return theory(ui,li);
+let items=ui<0?sh(DATA.flatMap(u=>u.items)).slice(0,10):DATA[ui].ls[li];
+L={ui,li,q:sh(items).map(i=>({...i})),n:items.length,ok:0,hp:5,i:0,xp:0};ask()}
+
+function ask(){
+screen("lesson");cancelSpeech();if(L.hp<=0)return end(false);
+if(L.q.length==0)return end(true);
+const it=L.q[0];L.t0=Date.now();
+A.innerHTML=`<div class="lh"><button class="x" aria-label="Выйти из урока" onclick="home()">✕</button><div class="bar"><i style="width:${L.ok/L.n*100}%"></i></div><b>❤️ ${L.hp}</b></div><div class="q" id="q"></div><div class="foot" id="ft" hidden></div><div class="actionbar" id="actions"><button type="button" class="go" id="go" disabled>Проверить</button></div>`;
+const q=$('#q');q.onclick=e=>{const w=e.target.closest('.wd');if(w)showTip(w.dataset.w)};let get=()=>'';const go=$('#go');
+if(it.t=='c'){
+q.innerHTML=`<h2>Выбери правильный ответ</h2><div class="say">${wrapFr(it.q)}</div><div class="tip" id="tip">👆 Нажми на слово — увидишь перевод</div><div id="os"></div>`;
+if(isFr(it.q)&&!/___|→/.test(it.q)){q.querySelector('.say').insertAdjacentHTML('beforeend',`<div class="audio-row">${audioButton(it.q)}${audioButton(it.q,true)}</div>`);speak(it.q);}
+let sel=null;sh([it.a,...it.x]).forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>{[...q.querySelectorAll('.opt')].forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=o;go.disabled=false};$('#os').appendChild(b)});
+get=()=>sel;
+}else if(it.t=='w'){
+q.innerHTML=`<h2>Переведи на французский</h2><div class="say">${it.q}</div><div class="tip" id="tip">👆 Выбирай слова — увидишь перевод и услышишь произношение</div><div class="area" id="ar"></div><div class="bank" id="bk"></div>`;
+const toks=it.a.split(' ').concat(it.x);let pick=[];
+const draw=()=>{$('#ar').innerHTML='';pick.forEach((t,k)=>{const b=document.createElement('button');b.className='tok';b.textContent=t.w;b.onclick=()=>{pick.splice(k,1);draw()};$('#ar').appendChild(b)});
+$('#bk').innerHTML='';B.forEach(t=>{const b=document.createElement('button');b.className='tok'+(pick.includes(t)?' used':'');b.textContent=t.w;b.onclick=()=>{pick.push(t);draw();showTip(t.w)};$('#bk').appendChild(b)});go.disabled=!pick.length};
+const B=sh(toks.map(w=>({w})));draw();get=()=>pick.map(t=>t.w).join(' ');
+}else{
+q.innerHTML=`<h2>Впиши пропущенное слово</h2><div class="say">${wrapFr(it.q)}</div><div class="tip" id="tip">👆 Нажми на слово — увидишь перевод</div><input class="t" id="in" lang="fr" aria-label="Ответ по-французски" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="text" enterkeyhint="done" placeholder="Ответ по-французски"><div class="accents" id="accents" aria-label="Французские символы"></div>`;
+const inp=$('#in');inp.oninput=()=>go.disabled=!inp.value.trim();inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&!go.disabled){e.preventDefault();go.click()}};
+const accents=$('#accents');
+for(const c of ['é','è','ê','à','ç','ù','œ','î','ô','’']){
+ const b=document.createElement('button');b.type='button';b.className='accent';b.textContent=c;b.setAttribute('aria-label','Вставить '+c);
+ // Keep the text cursor when a character is tapped.
+ b.onpointerdown=e=>e.preventDefault();
+ b.onclick=()=>{if(inp.disabled)return;const start=inp.selectionStart??inp.value.length,end=inp.selectionEnd??start;inp.setRangeText(c,start,end,'end');inp.focus({preventScroll:true});inp.oninput()};
+ accents.appendChild(b);
+}
+if(!touchMode())setTimeout(()=>{if(inp.isConnected&&!inp.disabled)inp.focus({preventScroll:true})},100);
+get=()=>inp.value;
+}
+go.onclick=()=>check(it,get());jumpTop()}
+
+function check(it,v){
+const input=$('#in');if(input&&document.activeElement===input)input.blur();A.classList.remove('keyboard-open');
+const strict=it.t=='c';
+const good=strict?v===it.a:(it.t=='w'?nz(v)==nz(it.a):na(v)==na(it.a));
+logEv({time:new Date().toISOString(),unit:it.u!=null?DATA[it.u].n:'?',type:{c:'выбор',w:'сборка перевода',t:'впиши слово'}[it.t],question:it.q,expected:it.a,answer:v,correct:good,sec:Math.round((Date.now()-L.t0)/100)/10});
+if(good){L.ok++;L.xp+=10;L.q.shift()}else{L.hp--;L.q.push(L.q.shift())}
+const fr=fullFrench(it);
+if(fr)speak(fr);
+const ft=$('#ft');ft.hidden=false;ft.className='foot '+(good?'ok':'no');
+ft.innerHTML=`<b>${good?['Отлично!','Верно!','Так держать!'][Math.floor(Math.random()*3)]:'Правильный ответ:'}</b>${!good?`<div class="correct-fr">${esc(it.a)}</div>`:''}${fr?`<div class="correct-fr">${esc(fr)}</div><div class="audio-row">${audioButton(fr)}${audioButton(fr,true)}</div>`:''}<div class="why">${esc(it.why)}</div>`;
+const actions=$('#actions');actions.className='actionbar '+(good?'ok':'no');actions.innerHTML='<button type="button" class="go" id="nx">Продолжить</button>';
+$('#nx').onclick=ask;
+document.querySelectorAll('.opt,.tok,.accent,input').forEach(e=>e.disabled=true);
+// Bring the result into view without opening a keyboard or losing the sticky action.
+if(touchMode()){
+ const reveal=()=>{if(ft.isConnected&&typeof ft.scrollIntoView==='function')ft.scrollIntoView({block:'start',behavior:'auto'})};
+ requestAnimationFrame(reveal);if(input)setTimeout(reveal,350);
+}else {$('#nx').focus({preventScroll:true});if(typeof ft.scrollIntoView==='function')ft.scrollIntoView({block:'nearest',behavior:'auto'})}
+}
+
+function end(win){
+screen('finish');cancelSpeech();let h='';
+if(win){
+S.xp+=L.xp;const d=new Date().toDateString();
+if(S.last!=d){const y=new Date(Date.now()-864e5).toDateString();S.streak=S.last==y?S.streak+1:1;S.last=d}
+if(L.ui>=0)S.done[L.ui+'-'+L.li]=1;save();
+h=`<div class="fin"><div class="big">🎉</div><h1>Урок пройден!</h1><div class="stat"><div>⭐ +${L.xp} XP</div><div>❤️ ${L.hp}</div><div>🔥 ${S.streak}</div></div></div>`;
+}else h=`<div class="fin"><div class="big">💔</div><h1>Сердечки закончились</h1><p>Ничего страшного, попробуй ещё раз!</p></div>`;
+A.innerHTML=h+`<div class="foot"><button class="go" onclick="home()">Продолжить</button></div>`;jumpTop()}
+home();
+</script>
+</body></html>
